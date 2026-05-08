@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+<!-- Mobile Responsive -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"/>
+
+<!-- SEO Title -->
+<title>Infinity Math Practice App — Tables, Fractions, Percentage, Squares & Cubes</title>
+
+<!-- Favicon -->
+<link rel="icon" href="favicon.ico" />
+
+<!-- SEO Keywords -->
+<meta name="keywords" content="
+math practice,
+multiplication tables,
+tables 1 to 30,
+fraction to percentage,
+percentage to fraction,
+math fractions,
+math percentage,
+square numbers,
+cube numbers,
+squares and cubes 1 to 50,
+kids math learning,
+math quiz,
+math speed test,
+math practice app,
+math learning app
+">
+
+<!-- SEO Description -->
+<meta name="description"
+content="Infinity Math Practice App — Practice Tables 1–30, Fractions to Percentage, Percentage to Fractions, Squares & Cubes (1–50). Fast, responsive and perfect for students preparing for exams.">
+
+<!-- SEO OpenGraph -->
+<meta property="og:title" content="Infinity Math Practice App — Tables, Fractions & Percentage, Squares & Cubes">
+<meta property="og:description" content="Practice Tables, Fractions → Percentage, Percentage → Fractions, and Squares & Cubes (1–50). Fast, clean, mobile-friendly math practice app.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+
+<style>
+/* ---------- base ---------- */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif}
+body{
+  background:linear-gradient(135deg,#6a11cb,#2575fc);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;
+}
+/* ---------- card ---------- */
+.container{
+  width:100%;max-width:520px;background:#fff;border-radius:18px;padding:22px;box-shadow:0 14px 30px rgba(0,0,0,0.25);
+}
+.title{font-size:26px;font-weight:700;text-align:center;margin-bottom:6px}
+.sub{font-size:13.5px;color:#666;text-align:center;margin-bottom:14px}
+
+/* ---------- controls ---------- */
+.select,.input{
+  width:100%;padding:12px;border-radius:12px;border:2px solid #ddd;font-size:16px;text-align:center;margin-bottom:12px;
+}
+.btn{width:100%;padding:12px;border-radius:12px;border:0;background:#6a11cb;color:#fff;font-weight:700;font-size:16px;margin-top:10px}
+.btn-gray{background:#e5e7eb;color:#333}
+.btn-outline{background:#fff;border:2px solid #6a11cb;color:#6a11cb}
+
+/* ---------- lists ---------- */
+.tableBox div, .fracBox div, .powerBox div{
+  background:#f3f4f6;padding:10px;border-radius:10px;margin:6px 0;font-weight:700;text-align:center;font-size:17px;
+}
+
+/* ---------- quiz header ---------- */
+.timer{text-align:center;font-size:28px;font-weight:700;margin-bottom:12px}
+.question{text-align:center;font-size:34px;font-weight:800;margin-bottom:10px}
+
+/* ---------- keypad ---------- */
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.key{background:#f3f4f6;padding:14px;border-radius:12px;text-align:center;font-weight:800;font-size:22px;border:1px solid #ccc}
+.key:active{background:#e6e6e6}
+
+/* ---------- mistakes ---------- */
+.mistake{padding:10px;background:#fff4f4;border-left:5px solid #ff6b6b;margin:6px 0;border-radius:8px;font-size:14px;}
+
+/* ---------- mode buttons ---------- */
+.mode-buttons{display:flex;gap:10px;margin-bottom:12px}
+.mode-btn{flex:1;padding:10px;border-radius:999px;background:#f9fafb;border:2px solid #e5e7eb;text-align:center;font-weight:700;cursor:pointer}
+.mode-btn.active{background:#eef2ff;border-color:#6a11cb;color:#2b1b6e}
+
+/* ---------- fraction styling ---------- */
+.frac { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; font-weight:700; line-height:1; padding:2px 6px; white-space:nowrap; }
+.frac .bar { display:block; width:100%; height:2px; background:#000; margin:4px 0; box-sizing:border-box; }
+.frac .num {display:block;font-size:18px;padding-bottom:2px}
+.frac .den {display:block;font-size:18px;padding-top:2px}
+.mixed { display:inline-flex; align-items:center; gap:8px; font-weight:800; }
+.frac.small {font-size:14px}
+.frac.small .num {font-size:12px}
+.frac.small .den {font-size:12px}
+
+/* pairs */
+.pairRow{display:flex;justify-content:space-between;align-items:center;padding:8px 10px}
+.pairLeft{display:flex;gap:12px;align-items:center}
+
+/* power list */
+.powerRow{display:flex;justify-content:space-between;align-items:center;padding:8px 10px}
+
+/* ---------- logo ---------- */
+.logoBox{
+  width:90px;
+  height:90px;
+  margin:0 auto 12px auto;
+}
+.logoBox img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+
+/* responsive */
+@media (max-width:420px){
+  .container{padding:18px}
+  .title{font-size:22px}
+  .question{font-size:28px}
+  .frac .num, .frac .den{font-size:16px}
+  .frac.small .num, .frac.small .den{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ⭐ LOGO ADDED HERE ⭐ -->
+  <div class="logoBox">
+   <picture>
+    <source srcset="logo.webp" type="image/webp">
+    <img src="logo.png" alt="Infinity Math Practice App Logo">
+   </picture>
+  </div>
+
+
+
+  <!-- MODE SCREEN -->
+  <div id="modeScreen">
+    <div class="title">Infinity Math Practice App</div>
+    <div class="sub">Tables • Fractions ↔ Percentages • Squares & Cubes</div>
+
+    <button class="btn" onclick="openTableMode()">📚 Tables (1–30)</button>
+    <button class="btn" onclick="openPercentMode()">📊 Fractions & Percentage</button>
+    <button class="btn btn-outline" onclick="openPowerMode()">⚡ Squares & Cubes</button>
+  </div>
+
+ <!-- TABLE HOME -->
+  <div id="tableHomeScreen" style="display:none">
+    <div class="title">Table Practice</div>
+    <div class="sub">Select a table and start</div>
+    <input list="tables" id="tableSelect" class="select" placeholder="Select or type table (1–30)">
+    <datalist id="tables">
+      <option value="1"></option><option value="2"></option><option value="3"></option>
+      <option value="4"></option><option value="5"></option><option value="6"></option>
+      <option value="7"></option><option value="8"></option><option value="9"></option>
+      <option value="10"></option><option value="11"></option><option value="12"></option>
+      <option value="13"></option><option value="14"></option><option value="15"></option>
+      <option value="16"></option><option value="17"></option><option value="18"></option>
+      <option value="19"></option><option value="20"></option><option value="21"></option>
+      <option value="22"></option><option value="23"></option><option value="24"></option>
+      <option value="25"></option><option value="26"></option><option value="27"></option>
+      <option value="28"></option><option value="29"></option><option value="30"></option>
+    </datalist>
+
+    <button class="btn" onclick="showTable()">📘 Show Full Table</button>
+    <button class="btn" onclick="startTableQuiz()">🎯 Start Table Quiz</button>
+    <button class="btn btn-gray" onclick="showScreen('modeScreen')">⬅ Back</button>
+  </div>
+
+  <!-- TABLE VIEW -->
+  <div id="tableScreen" style="display:none">
+    <div class="title" id="tableTitle"></div>
+    <div id="tableBox" class="tableBox"></div>
+    <button class="btn" onclick="startTableQuiz()">Start Quiz</button>
+    <button class="btn btn-gray" onclick="showScreen('tableHomeScreen')">⬅ Back</button>
+  </div>
+
+  <!-- TABLE QUIZ -->
+  <div id="tableQuizScreen" style="display:none">
+    <div class="timer" id="tableTimer">5</div>
+    <div class="question" id="tableQuestion"></div>
+    <input id="tableAnswer" class="input" readonly placeholder="Your answer">
+    <div class="keypad">
+      <div class="key" onclick="tablePress(1)">1</div>
+      <div class="key" onclick="tablePress(2)">2</div>
+      <div class="key" onclick="tablePress(3)">3</div>
+      <div class="key" onclick="tablePress(4)">4</div>
+      <div class="key" onclick="tablePress(5)">5</div>
+      <div class="key" onclick="tablePress(6)">6</div>
+      <div class="key" onclick="tablePress(7)">7</div>
+      <div class="key" onclick="tablePress(8)">8</div>
+      <div class="key" onclick="tablePress(9)">9</div>
+      <div class="key" onclick="tableBack()">⌫</div>
+      <div class="key" onclick="tablePress(0)">0</div>
+      <div class="key" onclick="tableSubmit()">✔</div>
+    </div>
+  </div>
+
+  <!-- TABLE RESULT -->
+  <div id="tableResultScreen" style="display:none">
+    <div class="title">Table Quiz Result</div>
+    <h2 class="sub" id="tableScoreText"></h2>
+    <div id="tableMistakes"></div>
+    <button class="btn" onclick="tableRetry()">🔁 Retry</button>
+    <button class="btn" onclick="showScreen('tableHomeScreen')">🆕 New Table</button>
+    <button class="btn btn-gray" onclick="showScreen('modeScreen')">🏠 Home</button>
+  </div>
+
+  <!-- PERCENT HOME -->
+  <div id="percentHomeScreen" style="display:none">
+    <div class="title">Fraction ↔ Percentage</div>
+    <div class="label">Choose mode</div>
+    <div class="mode-buttons">
+      <div id="modeF2P" class="mode-btn active" onclick="setPercentMode('F2P')">Fraction → Percentage</div>
+      <div id="modeP2F" class="mode-btn" onclick="setPercentMode('P2F')">Percentage → Fraction</div>
+    </div>
+
+    <div class="label">Choose denominator range</div>
+    <select id="percentRange" class="select">
+      <option value="10">1–10</option>
+      <option value="20">1–20</option>
+      <option value="30" selected>1–30</option>
+    </select>
+
+    <button class="btn" onclick="showFractionList()">📘 Show Full List</button>
+    <button class="btn" onclick="startPercentQuiz()">🚀 Start Quiz</button>
+    <button class="btn btn-gray" onclick="showScreen('modeScreen')">⬅ Back</button>
+  </div>
+
+  <!-- PERCENT LIST -->
+  <div id="percentListScreen" style="display:none">
+    <div class="title" id="percentListTitle"></div>
+    <div id="percentListBox" class="fracBox"></div>
+    <button class="btn" onclick="startPercentQuiz()">Start Quiz</button>
+    <button class="btn btn-gray" onclick="showScreen('percentHomeScreen')">⬅ Back</button>
+  </div>
+
+  <!-- PERCENT QUIZ -->
+  <div id="percentQuizScreen" style="display:none">
+    <div class="timer" id="percentTimer">10</div>
+    <div class="question" id="percentQuestion"></div>
+    <input id="percentAnswer" class="input" readonly placeholder="Your answer">
+    <div class="keypad">
+      <div class="key" onclick="percentPress('1')">1</div>
+      <div class="key" onclick="percentPress('2')">2</div>
+      <div class="key" onclick="percentPress('3')">3</div>
+      <div class="key" onclick="percentPress('4')">4</div>
+      <div class="key" onclick="percentPress('5')">5</div>
+      <div class="key" onclick="percentPress('6')">6</div>
+      <div class="key" onclick="percentPress('7')">7</div>
+      <div class="key" onclick="percentPress('8')">8</div>
+      <div class="key" onclick="percentPress('9')">9</div>
+      <div class="key" onclick="percentPress('.')">.</div>
+      <div class="key" onclick="percentPress('0')">0</div>
+      <div class="key" onclick="percentBack()">⌫</div>
+    </div>
+    <button class="btn" onclick="percentSubmit()">✔ Submit</button>
+  </div>
+
+  <!-- PERCENT RESULT -->
+  <div id="percentResultScreen" style="display:none">
+    <div class="title">Percentage Quiz Result</div>
+    <h2 class="sub" id="percentScoreText"></h2>
+    <div id="percentMistakes"></div>
+    <button class="btn" onclick="percentRetry()">🔁 Retry</button>
+    <button class="btn" onclick="showScreen('percentHomeScreen')">⚙ New Settings</button>
+    <button class="btn btn-gray" onclick="showScreen('modeScreen')">🏠 Home</button>
+  </div>
+
+  <!-- POWER HOME -->
+  <div id="powerHomeScreen" style="display:none">
+    <div class="title">Squares & Cubes</div>
+
+    <div class="label">Choose power</div>
+    <div class="mode-buttons">
+      <div id="powerSquare" class="mode-btn active" onclick="setPowerMode('square')">Square (n²)</div>
+      <div id="powerCube" class="mode-btn" onclick="setPowerMode('cube')">Cube (n³)</div>
+    </div>
+
+    <div class="label">Choose range mode</div>
+    <div class="mode-buttons">
+      <div id="rangeSegments" class="mode-btn active" onclick="setRangeMode('segments')">Segments (10 each)</div>
+      <div id="rangeCumulative" class="mode-btn" onclick="setRangeMode('cumulative')">Cumulative (1 to X)</div>
+    </div>
+
+    <div class="label">Choose range</div>
+    <select id="powerRange" class="select"></select>
+
+    <button class="btn" onclick="showPowerList()">📘 Show Full List</button>
+    <button class="btn" onclick="startPowerQuiz()">🚀 Start Quiz</button>
+    <button class="btn btn-gray" onclick="showScreen('modeScreen')">⬅ Back</button>
+  </div>
+
+  <!-- POWER LIST -->
+  <div id="powerListScreen" style="display:none">
+    <div class="title" id="powerListTitle"></div>
+    <div id="powerListBox" class="powerBox"></div>
+    <button class="btn" onclick="startPowerQuiz()">Start Quiz</button>
+    <button class="btn btn-gray" onclick="showScreen('powerHomeScreen')">⬅ Back</button>
+  </div>
+
+  <!-- POWER QUIZ -->
+  <div id="powerQuizScreen" style="display:none">
+    <div class="timer" id="powerTimer">5</div>
+    <div class="question" id="powerQuestion"></div>
+    <input id="powerAnswer" class="input" readonly placeholder="Your answer">
+    <div class="keypad">
+      <div class="key" onclick="powerPress(1)">1</div>
+      <div class="key" onclick="powerPress(2)">2</div>
+      <div class="key" onclick="powerPress(3)">3</div>
+      <div class="key" onclick="powerPress(4)">4</div>
+      <div class="key" onclick="powerPress(5)">5</div>
+      <div class="key" onclick="powerPress(6)">6</div>
+      <div class="key" onclick="powerPress(7)">7</div>
+      <div class="key" onclick="powerPress(8)">8</div>
+      <div class="key" onclick="powerPress(9)">9</div>
+      <div class="key" onclick="powerBack()">⌫</div>
+      <div class="key" onclick="powerPress(0)">0</div>
+      <div class="key" onclick="powerSubmit()">✔</div>
+    </div>
+  </div>
+
+  <!-- POWER RESULT -->
+  <div id="powerResultScreen" style="display:none">
+    <div class="title" id="powerResultTitle">Power Quiz Result</div>
+    <h2 class="sub" id="powerScoreText"></h2>
+    <div id="powerMistakes"></div>
+    <button class="btn" onclick="powerRetry()">🔁 Retry</button>
+    <button class="btn" onclick="showScreen('powerHomeScreen')">🆕 New Range</button>
+    <button class="btn btn-gray" onclick="showScreen('modeScreen')">🏠 Home</button>
+  </div>
+
+</div> <!-- end container -->
+
+<script>
+/* ---------- utilities ---------- */
+const screens = [
+  "modeScreen","tableHomeScreen","tableScreen","tableQuizScreen","tableResultScreen",
+  "percentHomeScreen","percentListScreen","percentQuizScreen","percentResultScreen",
+  "powerHomeScreen","powerListScreen","powerQuizScreen","powerResultScreen"
+];
+function showScreen(id){
+  screens.forEach(s=>{ const el=document.getElementById(s); if(el) el.style.display=(s===id?"block":"none"); });
+}
+
+/* ---------- init ---------- */
+showScreen("modeScreen");
+
+/* ---------- mode nav ---------- */
+function openTableMode(){ showScreen("tableHomeScreen"); }
+function openPercentMode(){ showScreen("percentHomeScreen"); }
+function openPowerMode(){ 
+  populatePowerRangeSelect(); 
+  showScreen("powerHomeScreen"); 
+}
+
+/* ---------- fraction helpers (textbook style) ---------- */
+function makeFracHTML(num, den, small=false){
+  const cls = small ? "frac small" : "frac";
+  return `<span class="${cls}"><span class="num">${num}</span><span class="bar" aria-hidden="true"></span><span class="den">${den}</span></span>`;
+}
+function makeMixedPercentHTML(intPart, rem, den){
+  if(rem===0) return `<span>${intPart}%</span>`;
+  const frac = makeFracHTML(rem, den, true);
+  return `<span class="mixed"><span>${intPart}</span>${frac}<span>%</span></span>`;
+}
+
+/* ---------- TABLE logic ---------- */
+let tableNumber=0, tableOrder=[], tableIndex=0, tableScore=0, tableWrong=[];
+let tableTimer=5, tableInterval=null;
+
+function ensureTableSelected(){
+  const v = parseInt(document.getElementById("tableSelect").value);
+  if(!v || v<1 || v>30){ alert("Please select a table between 1 and 30"); return null; }
+  return v;
+}
+function showTable(){
+  const t = ensureTableSelected(); if(!t) return;
+  tableNumber=t;
+  document.getElementById("tableTitle").innerText = `Table of ${tableNumber}`;
+  let html="";
+  for(let i=1;i<=10;i++){
+    html += `<div>${tableNumber} × ${i} = ${tableNumber*i}</div>`;
+  }
+  document.getElementById("tableBox").innerHTML = html;
+  showScreen("tableScreen");
+}
+function initTableQuiz(){
+  tableOrder = [...Array(10)].map((_,i)=>i+1);
+  for(let i=tableOrder.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [tableOrder[i],tableOrder[j]]=[tableOrder[j],tableOrder[i]]; }
+  tableIndex=0; tableScore=0; tableWrong=[];
+}
+function startTableQuiz(){ const t = ensureTableSelected(); if(!t) return; tableNumber=t; initTableQuiz(); showScreen("tableQuizScreen"); loadTableQ(); }
+function loadTableQ(){
+  clearInterval(tableInterval); if(tableIndex>=tableOrder.length){ endTableQuiz(); return; }
+  const n = tableOrder[tableIndex];
+  document.getElementById("tableQuestion").innerText = `${tableNumber} × ${n}`;
+  document.getElementById("tableAnswer").value=""; tableTimer=5; document.getElementById("tableTimer").innerText=tableTimer;
+  tableInterval=setInterval(()=>{ tableTimer--; document.getElementById("tableTimer").innerText=tableTimer; if(tableTimer<=0){ tableWrong.push(`${tableNumber} × ${n} = ${tableNumber*n}`); tableIndex++; loadTableQ(); } },1000);
+}
+function tablePress(n){ document.getElementById("tableAnswer").value += String(n); }
+function tableBack(){ let el=document.getElementById("tableAnswer"); el.value = el.value.slice(0,-1); }
+function tableSubmit(){ const n=tableOrder[tableIndex]; const correct = tableNumber*n; const val=parseInt(document.getElementById("tableAnswer").value); if(val===correct) tableScore++; else tableWrong.push(`${tableNumber} × ${n} = ${correct}`); tableIndex++; loadTableQ(); }
+function endTableQuiz(){ clearInterval(tableInterval); showScreen("tableResultScreen"); document.getElementById("tableScoreText").innerText = `Score: ${tableScore}/10`; let html=""; if(tableWrong.length===0) html=`<div class="mistake">Perfect! No mistakes.</div>`; else tableWrong.forEach(w=>html+=`<div class="mistake">${w}</div>`); document.getElementById("tableMistakes").innerHTML=html; }
+function tableRetry(){ initTableQuiz(); showScreen("tableQuizScreen"); loadTableQ(); }
+
+/* ---------- percent logic ---------- */
+let percentMode="F2P", percentSet=[], percentIndex=0, percentScore=0, percentWrong=[];
+let percentTimer=10, percentInterval=null;
+function setPercentMode(m){ percentMode=m; document.getElementById("modeF2P").classList.toggle("active",m==="F2P"); document.getElementById("modeP2F").classList.toggle("active",m==="P2F"); }
+function fracInfo(n){ const dec = 100 / n; const decFix = dec.toFixed(2); const intP = Math.floor(dec); const rem = 100 % n; const mixedHTML = (rem===0) ? `${intP}%` : makeMixedPercentHTML(intP, rem, n); return { decFix, mixedHTML, intP, rem }; }
+function showFractionList(){ const max = parseInt(document.getElementById("percentRange").value); const mode = percentMode; let html = ""; document.getElementById("percentListTitle").innerText = (mode==="F2P" ? "Fraction → Percentage" : "Percentage → Fraction"); for(let n=1;n<=max;n++){ const info = fracInfo(n); if(mode==="F2P"){ const left = makeFracHTML(1, n); html += `<div class="pairRow"><div class="pairLeft">${left}<div style="margin-left:8px"> = </div></div><div>${info.decFix}% or ${info.mixedHTML}</div></div>`; } else { html += `<div class="pairRow"><div> ${info.decFix}% </div><div>= ${makeFracHTML(1,n)}</div></div>`; } } document.getElementById("percentListBox").innerHTML = html; showScreen("percentListScreen"); }
+function initPercentQuiz(){ const max = parseInt(document.getElementById("percentRange").value); percentSet = [...Array(max)].map((_,i)=>i+1); for(let i=percentSet.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [percentSet[i],percentSet[j]]=[percentSet[j],percentSet[i]]; } percentIndex=0; percentScore=0; percentWrong=[]; }
+function startPercentQuiz(){ initPercentQuiz(); showScreen("percentQuizScreen"); loadPercentQ(); }
+function loadPercentQ(){ clearInterval(percentInterval); if(percentIndex>=percentSet.length){ endPercentQuiz(); return; } const n = percentSet[percentIndex]; const info = fracInfo(n); let q = ""; if(percentMode==="F2P"){ q = `${makeFracHTML(1, n)}  = ? %`; } else { q = `${info.decFix}% = ?`; } document.getElementById("percentQuestion").innerHTML = q; document.getElementById("percentAnswer").value=""; percentTimer=10; document.getElementById("percentTimer").innerText=percentTimer; percentInterval=setInterval(()=>{ percentTimer--; document.getElementById("percentTimer").innerText=percentTimer; if(percentTimer<=0){ recordPercentWrong(); percentIndex++; loadPercentQ(); } },1000); }
+function percentPress(ch){ let el=document.getElementById("percentAnswer"); if(ch==="." && el.value.includes(".")) return; el.value += ch; }
+function percentBack(){ let el=document.getElementById("percentAnswer"); el.value = el.value.slice(0,-1); }
+function percentSubmit(){ const n = percentSet[percentIndex]; const info = fracInfo(n); const input = document.getElementById("percentAnswer").value.trim(); let correct=false; if(percentMode==="F2P"){ const val = parseFloat(input); if(!isNaN(val)){ if(Math.abs(val - parseFloat(info.decFix)) <= 0.05) correct=true; } } else { const val = parseInt(input); if(val===n) correct=true; } if(correct) percentScore++; else recordPercentWrong(); percentIndex++; loadPercentQ(); }
+function recordPercentWrong(){ const n = percentSet[percentIndex]; const info = fracInfo(n); if(percentMode==="F2P"){ const left = makeFracHTML(1, n); const right = `${info.decFix}% or ${info.mixedHTML}`; percentWrong.push(`<div class="pairRow"><div class="pairLeft">${left}</div><div>${right}</div></div>`); } else { percentWrong.push(`<div class="pairRow"><div>${info.decFix}%</div><div>= ${makeFracHTML(1,n)}</div></div>`); } }
+function endPercentQuiz(){ clearInterval(percentInterval); showScreen("percentResultScreen"); document.getElementById("percentScoreText").innerText = `Score: ${percentScore}/${percentSet.length}`; let html=""; if(percentWrong.length===0) html=`<div class="mistake">Perfect! No mistakes.</div>`; else percentWrong.forEach(w=>html+=`<div class="mistake">${w}</div>`); document.getElementById("percentMistakes").innerHTML=html; }
+function percentRetry(){ initPercentQuiz(); showScreen("percentQuizScreen"); loadPercentQ(); }
+
+/* ---------- POWER (square/cube) logic with real segments/cumulative ---------- */
+let powerMode="square"; // 'square' or 'cube'
+let rangeMode="segments"; // 'segments' or 'cumulative'
+
+function setPowerMode(m){
+  powerMode=m;
+  document.getElementById("powerSquare").classList.toggle("active",m==="square");
+  document.getElementById("powerCube").classList.toggle("active",m==="cube");
+  populatePowerRangeSelect();
+}
+
+function setRangeMode(m){
+  rangeMode=m;
+  document.getElementById("rangeSegments").classList.toggle("active",m==="segments");
+  document.getElementById("rangeCumulative").classList.toggle("active",m==="cumulative");
+  populatePowerRangeSelect();
+}
+
+/* Populate the range dropdown depending on rangeMode */
+function populatePowerRangeSelect(){
+  const sel = document.getElementById("powerRange");
+  sel.innerHTML = "";
+  if(rangeMode === "segments"){
+    // segments: 1-10, 11-20, 21-30, 31-40, 41-50
+    const segments = [
+      {label:"1–10", value:"1-10"},
+      {label:"11–20", value:"11-20"},
+      {label:"21–30", value:"21-30"},
+      {label:"31–40", value:"31-40"},
+      {label:"41–50", value:"41-50"}
+    ];
+    segments.forEach(s=>{ const o=document.createElement("option"); o.value=s.value; o.textContent=s.label; sel.appendChild(o); });
+  } else {
+    // cumulative: 1-10, 1-20, 1-30, 1-40, 1-50
+    const cum=[10,20,30,40,50];
+    cum.forEach(v=>{ const o=document.createElement("option"); o.value=`1-${v}`; o.textContent=`1–${v}`; sel.appendChild(o); });
+  }
+  // default select last option for convenience
+  sel.selectedIndex = sel.options.length-1;
+}
+
+/* Build numeric list based on selected range (parse value like "11-20" or "1-30") */
+function buildPowerList(){
+  const val = document.getElementById("powerRange").value || "1-50";
+  const parts = val.split("-");
+  const start = parseInt(parts[0],10) || 1;
+  const end = parseInt(parts[1],10) || 50;
+  const nums=[];
+  for(let n=start;n<=end;n++) nums.push(n);
+  return nums;
+}
+
+/* show list page */
+function showPowerList(){
+  const nums = buildPowerList();
+  const mode = powerMode;
+  document.getElementById("powerListTitle").innerText = (mode==="square" ? "Squares (n²)" : "Cubes (n³)");
+  let html="";
+  nums.forEach(n=>{
+    const val = (mode==="square" ? (n*n) : (n*n*n));
+    html += `<div class="powerRow"><div>${n}</div><div>${val}</div></div>`;
+  });
+  document.getElementById("powerListBox").innerHTML = html;
+  showScreen("powerListScreen");
+}
+
+/* quiz for powers */
+let powerSet=[], powerIndex=0, powerScore=0, powerWrong=[];
+let powerTimer=5, powerInterval=null;
+function initPowerQuiz(){
+  powerSet = buildPowerList();
+  // shuffle
+  for(let i=powerSet.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [powerSet[i],powerSet[j]]=[powerSet[j],powerSet[i]]; }
+  powerIndex=0; powerScore=0; powerWrong=[];
+}
+function startPowerQuiz(){ initPowerQuiz(); showScreen("powerQuizScreen"); loadPowerQ(); }
+function loadPowerQ(){
+  clearInterval(powerInterval);
+  if(powerIndex >= powerSet.length){ endPowerQuiz(); return; }
+  const n = powerSet[powerIndex];
+  const qText = (powerMode==="square") ? `${n}² = ?` : `${n}³ = ?`;
+  document.getElementById("powerQuestion").innerText = qText;
+  document.getElementById("powerAnswer").value = "";
+  powerTimer = 5; document.getElementById("powerTimer").innerText = powerTimer;
+  powerInterval = setInterval(()=>{ powerTimer--; document.getElementById("powerTimer").innerText = powerTimer; if(powerTimer<=0){ const correctVal=(powerMode==="square"?n*n:n*n*n); powerWrong.push(`${correctVal} (for ${n})`); powerIndex++; loadPowerQ(); } },1000);
+}
+function powerPress(n){ document.getElementById("powerAnswer").value += String(n); }
+function powerBack(){ let el=document.getElementById("powerAnswer"); el.value = el.value.slice(0,-1); }
+function powerSubmit(){ const n = powerSet[powerIndex]; const correct = (powerMode==="square"?n*n:n*n*n); const val = parseInt(document.getElementById("powerAnswer").value); if(val === correct) powerScore++; else powerWrong.push(`${correct} (for ${n})`); powerIndex++; loadPowerQ(); }
+function endPowerQuiz(){ clearInterval(powerInterval); showScreen("powerResultScreen"); document.getElementById("powerScoreText").innerText = `Score: ${powerScore}/${powerSet.length}`; let html=""; if(powerWrong.length===0) html=`<div class="mistake">Perfect! No mistakes.</div>`; else powerWrong.forEach(w=>html+=`<div class="mistake">${w}</div>`); document.getElementById("powerMistakes").innerHTML = html; }
+function powerRetry(){ initPowerQuiz(); showScreen("powerQuizScreen"); loadPowerQ(); }
+
+/* ---------- make sure power range select is ready when opening power mode ---------- */
+document.addEventListener("DOMContentLoaded",()=>{ populatePowerRangeSelect(); });
+
+</script>
+</body>
+</html>
+
